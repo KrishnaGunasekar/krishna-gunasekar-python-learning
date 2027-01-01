@@ -146,6 +146,11 @@ export const PythonLab: React.FC<Props> = ({
   );
 
   const handleStepDebug = async () => {
+    if (traceFrames) {
+      setTraceIdx((index) => Math.min(traceFrames.length - 1, index + 1));
+      return;
+    }
+
     setIsRunning(true);
     setRunResult(null);
     setCheckResult(null);
@@ -197,6 +202,7 @@ export const PythonLab: React.FC<Props> = ({
   };
 
   const currentFrame = traceFrames && traceFrames[traceIdx] ? traceFrames[traceIdx] : null;
+  const isTraceComplete = Boolean(traceFrames && traceIdx >= traceFrames.length - 1);
   const codeLines = code.split('\n');
   const friendlyErr = runResult?.error ? translatePythonError(runResult.error) : null;
 
@@ -329,10 +335,10 @@ export const PythonLab: React.FC<Props> = ({
             type="button"
             className="btn-debug"
             onClick={handleStepDebug}
-            disabled={isRunning}
-            title="Execute line-by-line and inspect variables"
+            disabled={isRunning || isTraceComplete}
+            title={traceFrames ? 'Advance to the next line' : 'Execute line-by-line and inspect variables'}
           >
-            <Bug size={14} /> Step Line-by-Line
+            <Bug size={14} /> {isTraceComplete ? 'Trace Complete' : traceFrames ? 'Next Line' : 'Step Line-by-Line'}
           </button>
           {mode === 'challenge' && (
             <button type="button" className="btn-check" onClick={handleCheck} disabled={isRunning}>
