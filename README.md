@@ -36,7 +36,7 @@ A ready-to-use GitHub Actions workflow is already included at [`.github/workflow
    git add .
    git commit -m "Initial commit: krishna-gunasekar-python-learning"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/krishna-gunasekar-python-learning.git
+   git remote add origin https://github.com/KrishnaGunasekar/krishna-gunasekar-python-learning.git
    git push -u origin main
    ```
    *(The source PDFs are excluded by `.gitignore` and won't be published.)*
@@ -49,7 +49,7 @@ A ready-to-use GitHub Actions workflow is already included at [`.github/workflow
 3. **Wait ~1 minute for the workflow to finish:**
    - Check the **Actions** tab to watch `Deploy krishna-gunasekar-python-learning to GitHub Pages`.
    - Once green, your live site URL appears in **Settings → Pages** (and in the Actions summary):
-     `https://<your-username>.github.io/krishna-gunasekar-python-learning/`
+     `https://krishnagunasekar.github.io/krishna-gunasekar-python-learning/`
 
 Every future push to `main` automatically rebuilds `app/dist/` and updates your live site.
 
